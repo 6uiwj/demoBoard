@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: demoBoard
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/demoboard?allowPublicKeyRetrieval=true&useSSL=false&serverTimezone=Asia/Seoul
+    username: board
+    password: "0000"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+server:
+  port: 8080
