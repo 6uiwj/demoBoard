@@ -3,7 +3,6 @@ package com.ming.demoboard.infrastructure;
 import com.ming.demoboard.domain.Board;
 import com.ming.demoboard.domain.BoardRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -28,9 +27,8 @@ public class BoardRepositoryImpl implements BoardRepository {
     private final BoardJpaRepository boardJpaRepository;
 
     @Override
-    public Optional<Board> findById(UUID id) {
+    public Optional<Board> findById(String id) {
         return boardJpaRepository.findById(id);
-
     }
 
     @Override

@@ -1,17 +1,18 @@
 package com.ming.demoboard.application.dto;
 
 import com.ming.demoboard.domain.Board;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import java.util.UUID;
 
 @Getter
-@AllArgsConstructor
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 @Builder
 public class BoardDetailResponseDto {
 
-    private UUID id;
+    private String id;
     private String subject;
     private String content;
     private String user;

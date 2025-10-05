@@ -9,6 +9,6 @@ public interface BoardService {
     BoardDetailResponseDto getBoardDetail(UUID id);
     BoardListResponseDto getBoards();
     BoardResponseDto insertBoard(BoardCreateRequestDto board);
-    BoardResponseDto updateBoard(BoardUpdateRequestDto board);
+    BoardResponseDto updateBoard(BoardUpdateRequestDto board, UUID id);
     void deleteBoard(UUID id);
 }

@@ -9,7 +9,6 @@ import java.util.UUID;
 @Getter
 @NoArgsConstructor
 public class BoardUpdateRequestDto {
-    private UUID id;
     private String content;
 
 }

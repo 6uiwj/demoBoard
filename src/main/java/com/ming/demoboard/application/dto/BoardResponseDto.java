@@ -11,7 +11,7 @@ import java.util.UUID;
 @Builder
 @AllArgsConstructor
 public class BoardResponseDto {
-    private UUID id;
+    private String id;
     private String subject;
     private String content;
     private String user;

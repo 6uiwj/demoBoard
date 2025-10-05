@@ -35,8 +35,10 @@ public class BoardServiceImpl implements BoardService {
     @Transactional(readOnly = true)
     @Override
     public BoardDetailResponseDto getBoardDetail(UUID id) {
-        Board board = boardRepository.findById(id).orElseThrow(BoardNotFoundException::new);
-
+        System.out.println("게시글 상세 조회 서비스로 넘어옴 : "+ id);
+        String covertedUUID = id.toString();
+        Board board = boardRepository.findById(covertedUUID).orElseThrow(BoardNotFoundException::new);
+        System.out.println(board.getContent());
         return BoardDetailResponseDto.from(board);
 
 //        return BoardDetailResponseDto.builder()
@@ -70,8 +72,9 @@ public class BoardServiceImpl implements BoardService {
 
     @Transactional
     @Override
-    public BoardResponseDto updateBoard(BoardUpdateRequestDto updateRequestDto) {
-        Board getBoard = boardRepository.findById(updateRequestDto.getId()).orElseThrow(BoardNotFoundException::new);
+    public BoardResponseDto updateBoard(BoardUpdateRequestDto updateRequestDto, UUID id) {
+        String covertedUUID = id.toString();
+        Board getBoard = boardRepository.findById(covertedUUID).orElseThrow(BoardNotFoundException::new);
             getBoard.changeBoard(updateRequestDto.getContent());
             return BoardResponseDto.from(getBoard);
 
@@ -81,7 +84,8 @@ public class BoardServiceImpl implements BoardService {
     @Transactional
     @Override
     public void deleteBoard(UUID id) {
-        Board board = boardRepository.findById(id).orElseThrow(BoardNotFoundException::new);
+        String covertedUUID = id.toString();
+        Board board = boardRepository.findById(covertedUUID).orElseThrow(BoardNotFoundException::new);
         boardRepository.delete(board);
     }
 }

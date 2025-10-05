@@ -15,8 +15,6 @@ import java.util.UUID;
  * BoardRepositoryImpl (implement BoardRepository) - BoardJpaRepository DI
  */
 
-//제일 먼저 작성
-public interface BoardRepository {
 /**
  * 필요한 것 생각해보기
  * 1. 게시판 목록 조회
@@ -24,7 +22,11 @@ public interface BoardRepository {
  * 3. 게시글 수정
  * 4. 게시글 삭제
  */
-   Optional<Board> findById(UUID id); // -> findBoardById
+
+//제일 먼저 작성
+public interface BoardRepository {
+
+   Optional<Board> findById(String id); // -> findBoardById
    List<Board> findAll(); // -> findAllBoards
    Board save(Board board);
    void delete(Board board);
@@ -33,7 +35,7 @@ public interface BoardRepository {
     /**
      * 고민
      * update랑 insert를 여기서 정의해야하는가?
-     * 보통 id로 조회를 한 다음 데이터가 없으면 insert, 있으면 updqte하는 방식으로 하지 않나?
-     * update와 insert를 두는 이유는?
+     * id로 조회를 한 다음 데이터가 없으면 insert, 있으면 updqte하는 방식으로 하지 않나?
+     * 만약 여기서 정의해야 한다면 update와 insert를 두는 이유는?
      */
 }

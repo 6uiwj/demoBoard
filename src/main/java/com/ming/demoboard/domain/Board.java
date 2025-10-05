@@ -16,7 +16,7 @@ public class Board {
 
     @Id
     @Column(unique = true, nullable = false, updatable = false)
-    private UUID id;
+    private String id;
 
     @Column(nullable = false)
     private String subject;
@@ -30,12 +30,17 @@ public class Board {
     @PrePersist
     private void generateUUID() {
         if(this.id == null) {
-            this.id  =UUID.randomUUID();
+            this.id  =UUID.randomUUID().toString();
         }
     }
 
     public static Board of(String subject, String content, String user) {
-        return new Board(null, subject, content, user);
+        //return new Board(subject, content, user);
+        Board board = new Board();
+        board.subject = subject;
+        board.content = content;
+        board.user = user;
+        return board;
     }
 
 
