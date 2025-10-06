@@ -44,12 +44,8 @@ public class Board {
     }
 
 
-
     public void changeBoard (String content) {
         this.content = content;
-
     }
-
-
 
 }

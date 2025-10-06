@@ -3,11 +3,11 @@ package com.ming.demoboard.infrastructure;
 import com.ming.demoboard.domain.Board;
 import com.ming.demoboard.domain.BoardRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 /**
  * RepositoryImpl
@@ -20,6 +20,7 @@ import java.util.UUID;
  *  - 서비스가 기대하는 형태(도메인 엔티티/객체)로 반환
  *  - 필요한 인덱스/페치 전략/배치사이즈 설정은 여기에서 적용
  */
+
 @Repository
 @RequiredArgsConstructor
 public class BoardRepositoryImpl implements BoardRepository {
@@ -32,8 +33,8 @@ public class BoardRepositoryImpl implements BoardRepository {
     }
 
     @Override
-    public List<Board> findAll() {
-        return boardJpaRepository.findAll();
+    public Page<Board> findAll(Pageable pageable) {
+        return boardJpaRepository.findAll(pageable);
     }
 
     @Override

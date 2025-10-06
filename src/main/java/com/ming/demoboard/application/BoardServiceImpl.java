@@ -6,7 +6,11 @@ import com.ming.demoboard.domain.BoardRepository;
 import com.ming.demoboard.domain.BoardService;
 
 import com.ming.demoboard.exception.BoardNotFoundException;
+import com.ming.demoboard.global.dto.PagedResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,7 +30,6 @@ public class BoardServiceImpl implements BoardService {
 
     private final BoardRepository boardRepository;
 
-
     /**
      * 게시글 상세조회
      * @param id
@@ -41,12 +44,6 @@ public class BoardServiceImpl implements BoardService {
         System.out.println(board.getContent());
         return BoardDetailResponseDto.from(board);
 
-//        return BoardDetailResponseDto.builder()
-//                .id(board.getId())
-//                .title(board.getSubject())
-//                .user(board.getUser())
-//                .build();
-
     }
 
     /**
@@ -55,12 +52,21 @@ public class BoardServiceImpl implements BoardService {
      */
     @Transactional(readOnly = true)
     @Override
-    public BoardListResponseDto getBoards() {
-        List<Board> boards = boardRepository.findAll();
+    public PagedResponse<BoardResponseDto> getBoards(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Board> boards = boardRepository.findAll(pageable);
 
-        return BoardListResponseDto.from(boards);
+        List<BoardResponseDto> PagedBoards = boards.getContent().stream().map(BoardResponseDto::from)
+                .toList();
+
+        return PagedResponse.success(PagedBoards, page, size, boards.hasNext());
     }
 
+    /**
+     * 게시글 생성
+     * @param requestDto
+     * @return
+     */
     @Transactional
     @Override
     public BoardResponseDto insertBoard(BoardCreateRequestDto requestDto) {
@@ -70,6 +76,12 @@ public class BoardServiceImpl implements BoardService {
 
     }
 
+    /**
+     * 게시글 수정
+     * @param updateRequestDto
+     * @param id
+     * @return
+     */
     @Transactional
     @Override
     public BoardResponseDto updateBoard(BoardUpdateRequestDto updateRequestDto, UUID id) {
@@ -77,10 +89,12 @@ public class BoardServiceImpl implements BoardService {
         Board getBoard = boardRepository.findById(covertedUUID).orElseThrow(BoardNotFoundException::new);
             getBoard.changeBoard(updateRequestDto.getContent());
             return BoardResponseDto.from(getBoard);
-
-
     }
 
+    /**
+     * 게시글 삭제
+     * @param id
+     */
     @Transactional
     @Override
     public void deleteBoard(UUID id) {

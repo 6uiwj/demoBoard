@@ -1,8 +1,8 @@
 package com.ming.demoboard.presentation;
 
 import com.ming.demoboard.application.dto.*;
-import com.ming.demoboard.domain.Board;
 import com.ming.demoboard.domain.BoardService;
+import com.ming.demoboard.global.dto.PagedResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,9 +22,13 @@ public class BoardController {
      * @return
      */
     @GetMapping
-    public ResponseEntity<BoardListResponseDto> getAllBoards() {
-        return ResponseEntity.ok()
-                .body(boardService.getBoards());
+    public ResponseEntity<PagedResponse<BoardResponseDto>> getAllBoards(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ) {
+        PagedResponse<BoardResponseDto> response = boardService.getBoards(page, size);
+
+        return ResponseEntity.ok(response);
     }
 
     /**

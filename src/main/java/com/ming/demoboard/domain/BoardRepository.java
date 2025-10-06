@@ -1,8 +1,10 @@
 package com.ming.demoboard.domain;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 /**
  * BoardRepository : 도메이 관점에서의 추상화 된 저장소 계약?
@@ -27,15 +29,14 @@ import java.util.UUID;
 public interface BoardRepository {
 
    Optional<Board> findById(String id); // -> findBoardById
-   List<Board> findAll(); // -> findAllBoards
+   Page<Board> findAll(Pageable pageable); // -> findAllBoards
    Board save(Board board);
    void delete(Board board);
-
 
     /**
      * 고민
      * update랑 insert를 여기서 정의해야하는가?
-     * id로 조회를 한 다음 데이터가 없으면 insert, 있으면 updqte하는 방식으로 하지 않나?
+     * id로 조회를 한 다음 데이터가 없으면 insert, 있으면 update하는 방식으로 하지 않나?
      * 만약 여기서 정의해야 한다면 update와 insert를 두는 이유는?
      */
 }
